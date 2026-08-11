@@ -185,11 +185,18 @@
             border-color: #fecdd3;
         }
 
+        button.ativo-like {
+            background-color: #dbeafe;
+            color: #2563eb;
+            border-color: #bfdbfe;
+        }
+
         /* Responsividade para Telas Menores */
         @media (max-width: 680px) {
             article {
                 flex-direction: column;
             }
+
             .artigo-imagem {
                 width: 100%;
                 height: 220px;
@@ -206,9 +213,8 @@
     </header>
 
     <main>
-        <!-- Primeiro Artigo (Resgate de Animais) -->
         <article>
-            <img src="https://unsplash.com" 
+            <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?q=80&w=600&auto=format&fit=crop" 
                  alt="Veterinários cuidando de um cão em uma clínica veterinária" 
                  class="artigo-imagem">
             <div class="artigo-conteudo">
@@ -228,20 +234,81 @@
                     </div>
 
                     <div class="links-uteis">
-                        📌 <strong>Link útil:</strong> Consulte o guia oficial de resgates no site do <a href="https://www.gov.br" target="_blank" rel="noopener">IBAMA</a>.
+                        📌 <strong>Link útil:</strong> Consulte o guia oficial de resgates no site do <a href="https://www.gov.br/ibama/pt-br" target="_blank" rel="noopener">IBAMA</a>.
                     </div>
                 </div>
 
                 <div class="botoes-interacao">
                     <button class="btn-curtir">❤️ <span class="contador">0</span></button>
+                    <button class="btn-like">👍 <span class="contador">0</span></button>
                 </div>
             </div>
         </article>
 
-        <!-- Segundo Artigo (Manejo de Porquinhos-da-Índia baseado na imagem) -->
         <article>
-            <img src="https://unsplash.com" 
-                 alt="Porquinhos-da-índia comendo cenoura" 
+            <img src="https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?q=80&w=600&auto=format&fit=crop" 
+                 alt="Diferentes animais de estimação e silvestres" 
+                 class="artigo-imagem">
+            <div class="artigo-conteudo">
+                <div>
+                    <span class="tag-categoria">🐾 Guia por Espécie</span>
+                    <h2>O que fazer ao encontrar espécies específicas feridas?</h2>
+                    <p class="artigo-autor">Por: Erique Teixeira</p>
+                    
+                    <div class="artigo-texto">
+                        <ul>
+                            <li><strong>🐶 Cães:</strong> Aborde pela lateral. Improvise uma focinheira simples usando uma tira de pano (se não houver trauma facial) para evitar mordidas por dor ao transportá-lo.</li>
+                            <li><strong>🐱 Felinos (Gatos):</strong> Enrole o gato delicadamente em uma toalha ou manta grossa cobrindo os olhos para acalmá-lo e coloque-o em uma caixa ventilada.</li>
+                            <li><strong>🐦 Aves:</strong> Cubra a ave suavemente com um pano leve para diminuir o pânico. Transporte em uma caixa de papelão escura com furos para respiração.</li>
+                            <li><strong>🐟 Peixes / Fauna Aquática:</strong> Use luvas ou um pano úmido para mantê-lo hidratado e devolva-o à água adequada sem pressionar as brânquias.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="botoes-interacao">
+                    <button class="btn-curtir">❤️ <span class="contador">0</span></button>
+                    <button class="btn-like">👍 <span class="contador">0</span></button>
+                </div>
+            </div>
+        </article>
+
+        <article>
+            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=600&auto=format&fit=crop" 
+                 alt="Caixa de remédios veterinários e curativos" 
+                 class="artigo-imagem">
+            <div class="artigo-conteudo">
+                <div>
+                    <span class="tag-categoria">💊 Farmácia Veterinária</span>
+                    <h2>Cuidados com Medicamentos e Primeiros Socorros</h2>
+                    <p class="artigo-autor">Por: Erique Teixeira</p>
+                    
+                    <div class="artigo-texto">
+                        <p>Em caso de ferimentos leves em cães e gatos domésticos até chegar ao veterinário:</p>
+                        <ul>
+                            <li><strong>Higienização de feridas:</strong> Lave com soro fisiológico e antissépticos tópicos como <em>Povidine degermante</em> ou <em>Rifocina spray</em> (sob orientação).</li>
+                            <li><strong>Controle de dor (Sob prescrição):</strong> Anti-inflamatórios veterinários comuns incluem <em>Meloxicam</em> e <em>Carprofeno</em>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="alerta-medico">
+                        ⚠️ <strong>ATENÇÃO:</strong> NUNCA administre medicamentos humanos como Paracetamol ou Ibuprofeno em cães e gatos, pois são altamente tóxicos.
+                    </div>
+
+                    <div class="links-uteis">
+                        📌 <strong>Saiba mais:</strong> Veja orientações no portal do <a href="https://www.cfmv.gov.br/" target="_blank" rel="noopener">Conselho Federal de Medicina Veterinária (CFMV)</a>.
+                    </div>
+                </div>
+
+                <div class="botoes-interacao">
+                    <button class="btn-curtir">❤️ <span class="contador">0</span></button>
+                    <button class="btn-like">👍 <span class="contador">0</span></button>
+                </div>
+            </div>
+        </article>
+
+        <article>
+            <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?q=80&w=600&auto=format&fit=crop" 
+                 alt="Porquinhos-da-índia" 
                  class="artigo-imagem">
             <div class="artigo-conteudo">
                 <div>
@@ -261,30 +328,66 @@
 
                 <div class="botoes-interacao">
                     <button class="btn-curtir">❤️ <span class="contador">0</span></button>
+                    <button class="btn-like">👍 <span class="contador">0</span></button>
+                </div>
+            </div>
+        </article>
+
+        <article>
+            <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=600&auto=format&fit=crop" 
+                 alt="Estudante ou veterinário examinando prontuário de paciente" 
+                 class="artigo-imagem">
+            <div class="artigo-conteudo">
+                <div>
+                    <span class="tag-categoria">🎓 Educação</span>
+                    <h2>Cursos e Cursos de Extensão em Medicina Veterinária</h2>
+                    <p class="artigo-autor">Por: Erique Teixeira</p>
+                    
+                    <div class="artigo-texto">
+                        <p>Quer aprender mais sobre primeiros socorros de animais ou seguir carreira na área? Confira estas opções de cursos online:</p>
+                        <ul>
+                            <li><strong>Primeiros Socorros em Cães e Gatos:</strong> Cursos introdutórios em plataformas de ensino aberto.</li>
+                            <li><strong>Manejo de Fauna Silvestre:</strong> Capacitações promovidas por órgãos estaduais do Meio Ambiente e IBAMA.</li>
+                            <li><strong>Curso de Auxiliar de Veterinária:</strong> Cursos livres para quem deseja atuar em clínicas e hospitais.</li>
+                        </ul>
+                    </div>
+
+                    <div class="links-uteis">
+                        📌 <strong>Plataformas:</strong> Acesse cursos abertos no portal <a href="https://www.fiocruz.br" target="_blank" rel="noopener">Fiocruz</a> e na <a href="https://www.escolavirtual.gov.br/" target="_blank" rel="noopener">Escola Virtual Gov</a>.
+                    </div>
+                </div>
+
+                <div class="botoes-interacao">
+                    <button class="btn-curtir">❤️ <span class="contador">0</span></button>
+                    <button class="btn-like">👍 <span class="contador">0</span></button>
                 </div>
             </div>
         </article>
     </main>
 
-    <!-- Script para fazer os botões de curtir funcionarem -->
     <script>
-        document.querySelectorAll('.btn-curtir').forEach(botao => {
-            botao.addEventListener('click', function() {
-                const contadorSpan = this.querySelector('.contador');
-                let curtidas = parseInt(contadorSpan.innerText);
-                
-                if (this.classList.contains('ativo-curtir')) {
-                    this.classList.remove('ativo-curtir');
-                    curtidas--;
+        document.querySelectorAll('button').forEach(botao => {
+            botao.addEventListener('click', function () {
+                const contador = this.querySelector('.contador');
+                if (!contador) return;
+
+                let numeroAtual = parseInt(contador.textContent) || 0;
+
+                if (this.classList.contains('ativo-curtir') || this.classList.contains('ativo-like')) {
+                    numeroAtual--;
+                    this.classList.remove('ativo-curtir', 'ativo-like');
                 } else {
-                    this.classList.add('ativo-curtir');
-                    curtidas++;
+                    numeroAtual++;
+                    if (this.classList.contains('btn-curtir')) {
+                        this.classList.add('ativo-curtir');
+                    } else {
+                        this.classList.add('ativo-like');
+                    }
                 }
-                
-                contadorSpan.innerText = curtidas;
+
+                contador.textContent = numeroAtual;
             });
         });
     </script>
-
 </body>
 </html>
