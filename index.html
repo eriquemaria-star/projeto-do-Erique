@@ -1,370 +1,290 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Salvando Animais - Guia de Proteção Animal</title>
-        <style>
-            * {
-                box-sizing: border-box;
-            }
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvando Animais - Guia de Proteção Animal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-            body {
-                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                background-color: #f0f4f8;
-                margin: 0;
-                padding: 20px;
-                color: #2d3748;
-            }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            color: #2d3748;
+        }
 
-            /* Cabeçalho com Gradiente e Sombra Estilizada */
-            header {
-                background: linear-gradient(135deg, #1d2b64 0%, #243b55 100%);
-                color: #ffffff;
-                text-align: center;
-                max-width: 900px;
-                margin: 0 auto 30px auto;
-                padding: 40px 20px;
-                border-radius: 16px;
-                box-shadow: 0 10px 25px rgba(29, 43, 100, 0.25);
-            }
+        /* Cabeçalho com Gradiente e Sombra Estilizada */
+        header {
+            background: linear-gradient(135deg, #1d2b64 0%, #243b55 100%);
+            color: #ffffff;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+            padding: 40px 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(29, 43, 100, 0.25);
+        }
 
-            header h1 {
-                margin: 0 0 10px 0;
-                font-size: 2.2rem;
-                letter-spacing: -0.5px;
-            }
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+            letter-spacing: -0.5px;
+        }
 
-            header p {
-                margin: 0;
-                font-size: 1.15rem;
-                opacity: 0.9;
-                font-weight: 300;
-            }
+        header p {
+            margin: 0;
+            font-size: 1.15rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
 
-            main {
-                max-width: 900px;
-                margin: 0 auto;
-            }
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+        }
 
-            /* Cartões de Artigos Modernos */
+        /* Cartões de Artigos Modernos */
+        article {
+            display: flex;
+            flex-direction: row;
+            gap: 24px;
+            margin-bottom: 30px;
+            padding: 24px;
+            border: none;
+            border-radius: 16px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        article:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .artigo-imagem {
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .artigo-conteudo {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        /* Etiqueta / Badge de Categoria */
+        .tag-categoria {
+            display: inline-block;
+            background-color: #e2e8f0;
+            color: #1d2b64;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .artigo-conteudo h2 {
+            margin: 0 0 6px 0;
+            color: #0f172a;
+            font-size: 1.35rem;
+        }
+
+        .artigo-autor {
+            font-weight: 600;
+            color: #64748b;
+            font-size: 0.88rem;
+            margin-bottom: 12px;
+        }
+
+        .artigo-texto {
+            line-height: 1.6;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .artigo-texto ul {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        .artigo-texto li {
+            margin-bottom: 6px;
+        }
+
+        /* Caixa de Alerta Bonita */
+        .alerta-medico {
+            background-color: #fffbeeb0;
+            border-left: 4px solid #f59e0b;
+            padding: 12px 16px;
+            font-size: 0.88rem;
+            margin: 12px 0;
+            border-radius: 6px;
+            color: #92400e;
+        }
+
+        .links-uteis {
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .links-uteis a {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px underline #2563eb;
+        }
+
+        .links-uteis a:hover {
+            color: #1d4ed8;
+        }
+
+        /* Botões de Interação Estilizados */
+        .botoes-interacao {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 16px;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 8px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            background-color: #f8fafc;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #475569;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        button:hover {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        button.ativo-curtir {
+            background-color: #ffe4e6;
+            color: #e11d48;
+            border-color: #fecdd3;
+        }
+
+        /* Responsividade para Telas Menores */
+        @media (max-width: 680px) {
             article {
-                display: flex;
-                flex-direction: row;
-                gap: 24px;
-                margin-bottom: 30px;
-                padding: 24px;
-                border: none;
-                border-radius: 16px;
-                background-color: #ffffff;
-                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-                transition: transform 0.3s ease, box-shadow 0.3s ease;
-            }
-
-            article:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
-            }
-
-            .artigo-imagem {
-                width: 240px;
-                height: 240px;
-                object-fit: cover;
-                border-radius: 12px;
-                flex-shrink: 0;
-            }
-
-            .artigo-conteudo {
-                display: flex;
                 flex-direction: column;
-                justify-content: space-between;
+            }
+            .artigo-imagem {
                 width: 100%;
+                height: 220px;
             }
+        }
+    </style>
+</head>
 
-            /* Etiqueta / Badge de Categoria */
-            .tag-categoria {
-                display: inline-block;
-                background-color: #e2e8f0;
-                color: #1d2b64;
-                font-size: 0.75rem;
-                font-weight: 700;
-                text-transform: uppercase;
-                padding: 4px 10px;
-                border-radius: 20px;
-                margin-bottom: 8px;
-                letter-spacing: 0.5px;
-            }
+<body>
 
-            .artigo-conteudo h2 {
-                margin: 0 0 6px 0;
-                color: #0f172a;
-                font-size: 1.35rem;
-            }
+    <header>
+        <h1>🐾 Salvando Animais: Guia de Socorro</h1>
+        <p>Dicas essenciais de Primeiros Socorros, manejo por espécie e capacitação veterinária</p>
+    </header>
 
-            .artigo-autor {
-                font-weight: 600;
-                color: #64748b;
-                font-size: 0.88rem;
-                margin-bottom: 12px;
-            }
+    <main>
+        <!-- Primeiro Artigo (Resgate de Animais) -->
+        <article>
+            <img src="https://unsplash.com" 
+                 alt="Veterinários cuidando de um cão em uma clínica veterinária" 
+                 class="artigo-imagem">
+            <div class="artigo-conteudo">
+                <div>
+                    <span class="tag-categoria">🚨 Emergência</span>
+                    <h2>Como agir ao encontrar um animal ferido longe de uma clínica?</h2>
+                    <p class="artigo-autor">Por: Erique Teixeira</p>
+                    
+                    <div class="artigo-texto">
+                        <p>Se você encontrou um animal ferido em um local isolado, siga estes passos gerais de emergência:</p>
+                        <ul>
+                            <li><strong>1. Mantenha a calma e proteja-se:</strong> Animais com dor podem tentar morder por defesa.</li>
+                            <li><strong>2. Acione os órgãos responsáveis:</strong> Ligue para a Polícia Militar Ambiental ou Corpo de Bombeiros (193).</li>
+                            <li><strong>3. Mantenha o local calmo:</strong> Evite barulhos fortes e mantenha curiosos afastados.</li>
+                            <li><strong>4. Não dê água ou comida:</strong> Se houver hemorragia interna, alimentar o animal pode agravar o quadro.</li>
+                        </ul>
+                    </div>
 
-            .artigo-texto {
-                line-height: 1.6;
-                font-size: 0.95rem;
-                color: #334155;
-            }
+                    <div class="links-uteis">
+                        📌 <strong>Link útil:</strong> Consulte o guia oficial de resgates no site do <a href="https://www.gov.br" target="_blank" rel="noopener">IBAMA</a>.
+                    </div>
+                </div>
 
-            .artigo-texto ul {
-                padding-left: 20px;
-                margin: 8px 0;
-            }
+                <div class="botoes-interacao">
+                    <button class="btn-curtir">❤️ <span class="contador">0</span></button>
+                </div>
+            </div>
+        </article>
 
-            .artigo-texto li {
-                margin-bottom: 6px;
-            }
+        <!-- Segundo Artigo (Manejo de Porquinhos-da-Índia baseado na imagem) -->
+        <article>
+            <img src="https://unsplash.com" 
+                 alt="Porquinhos-da-índia comendo cenoura" 
+                 class="artigo-imagem">
+            <div class="artigo-conteudo">
+                <div>
+                    <span class="tag-categoria">🥕 Nutrição</span>
+                    <h2>Cuidados essenciais na alimentação de Porquinhos-da-Índia</h2>
+                    <p class="artigo-autor">Por: Erique Teixeira</p>
+                    
+                    <div class="artigo-texto">
+                        <p>Os porquinhos-da-índia (Cavia porcellus) são roedores herbívoros estritos que necessitam de atenção especial em sua rotina:</p>
+                        <ul>
+                            <li><strong>Feno à vontade:</strong> Corresponde a 80% da dieta e ajuda no desgaste crucial dos dentes.</li>
+                            <li><strong>Vitamina C:</strong> Eles não produzem essa vitamina; ofereça vegetais ricos como pimentão e folhas escuras.</li>
+                            <li><strong>Petiscos controlados:</strong> Legumes como cenouras devem ser oferecidos em pequenas porções devido ao açúcar.</li>
+                        </ul>
+                    </div>
+                </div>
 
-            /* Caixa de Alerta Bonita */
-            .alerta-medico {
-                background-color: #fffbeeb0;
-                border-left: 4px solid #f59e0b;
-                padding: 12px 16px;
-                font-size: 0.88rem;
-                margin: 12px 0;
-                border-radius: 6px;
-                color: #92400e;
-            }
+                <div class="botoes-interacao">
+                    <button class="btn-curtir">❤️ <span class="contador">0</span></button>
+                </div>
+            </div>
+        </article>
+    </main>
 
-            .links-uteis {
-                margin-top: 10px;
-                font-size: 0.9rem;
-            }
-
-            .links-uteis a {
-                color: #2563eb;
-                font-weight: 600;
-                text-decoration: none;
-                border-bottom: 1px underline #2563eb;
-            }
-
-            .links-uteis a:hover {
-                color: #1d4ed8;
-            }
-
-            /* Botões de Interação Estilizados */
-            .botoes-interacao {
-                display: flex;
-                gap: 12px;
-                margin-top: 16px;
-                border-top: 1px solid #f1f5f9;
-                padding-top: 16px;
-            }
-
-            button {
-                cursor: pointer;
-                padding: 8px 18px;
-                border: 1px solid #e2e8f0;
-                border-radius: 30px;
-                background-color: #f8fafc;
-                font-weight: 600;
-                font-size: 0.9rem;
-                color: #475569;
-                transition: all 0.2s ease;
-                display: flex;
-                align-items: center;
-                gap: 6px;
-            }
-
-            button:hover {
-                background-color: #f1f5f9;
-                border-color: #cbd5e1;
-            }
-
-            button.ativo-curtir {
-                background-color: #ffe4e6;
-                color: #e11d48;
-                border-color: #fecdd3;
-            }
-
-            button.ativo-like {
-                background-color: #dbeafe;
-                color: #2563eb;
-                border-color: #bfdbfe;
-            }
-
-            /* Responsividade para Telas Menores */
-            @media (max-width: 680px) {
-                article {
-                    flex-direction: column;
+    <!-- Script para fazer os botões de curtir funcionarem -->
+    <script>
+        document.querySelectorAll('.btn-curtir').forEach(botao => {
+            botao.addEventListener('click', function() {
+                const contadorSpan = this.querySelector('.contador');
+                let curtidas = parseInt(contadorSpan.innerText);
+                
+                if (this.classList.contains('ativo-curtir')) {
+                    this.classList.remove('ativo-curtir');
+                    curtidas--;
+                } else {
+                    this.classList.add('ativo-curtir');
+                    curtidas++;
                 }
-                .artigo-imagem {
-                    width: 100%;
-                    height: 220px;
-                }
-            }
-        </style>
-    </head>
-
-    <body>
-
-        <header>
-            <h1>🐾 Salvando Animais: Guia de Socorro</h1>
-            <p>Dicas essenciais de Primeiros Socorros, manejo por espécie e capacitação veterinária</p>
-        </header>
-
-        <main>
-            <article>
-                <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?q=80&w=600&auto=format&fit=crop" 
-                     alt="Veterinários cuidando de um cão em uma clínica veterinária" 
-                     class="artigo-imagem">
-                <div class="artigo-conteudo">
-                    <div>
-                        <span class="tag-categoria">🚨 Emergência</span>
-                        <h2>Como agir ao encontrar um animal ferido longe de uma clínica?</h2>
-                        <p class="artigo-autor">Por: Erique Teixeira</p>
-                        
-                        <div class="artigo-texto">
-                            <p>Se você encontrou um animal ferido em um local isolado, siga estes passos gerais de emergência:</p>
-                            <ul>
-                                <li><strong>1. Mantenha a calma e proteja-se:</strong> Animais com dor podem tentar morder por defesa.</li>
-                                <li><strong>2. Acione os órgãos responsáveis:</strong> Ligue para a Polícia Militar Ambiental ou Corpo de Bombeiros (193).</li>
-                                <li><strong>3. Mantenha o local calmo:</strong> Evite barulhos fortes e mantenha curiosos afastados.</li>
-                                <li><strong>4. Não dê água ou comida:</strong> Se houver hemorragia interna, alimentar o animal pode agravar o quadro.</li>
-                            </ul>
-                        </div>
-
-                        <div class="links-uteis">
-                            📌 <strong>Link útil:</strong> Consulte o guia oficial de resgates no site do <a href="https://www.gov.br/ibama/pt-br" target="_blank" rel="noopener">IBAMA</a>.
-                        </div>
-                    </div>
-
-                    <div class="botoes-interacao">
-                        <button class="btn-curtir">❤️ <span>0</span></button>
-                        <button class="btn-like">👍 <span>0</span></button>
-                    </div>
-                </div>
-            </article>
-
-            <article>
-                <img src="https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?q=80&w=600&auto=format&fit=crop" 
-                     alt="Diferentes animais de estimação e silvestres" 
-                     class="artigo-imagem">
-                <div class="artigo-conteudo">
-                    <div>
-                        <span class="tag-categoria">🐾 Guia por Espécie</span>
-                        <h2>O que fazer ao encontrar espécies específicas feridas?</h2>
-                        <p class="artigo-autor">Por: Erique Teixeira</p>
-                        
-                        <div class="artigo-texto">
-                            <ul>
-                                <li><strong>🐶 Cães:</strong> Aborde pela lateral. Improvise uma focinheira simples usando uma tira de pano (se não houver trauma facial) para evitar mordidas por dor ao transportá-lo.</li>
-                                <li><strong>🐱 Felinos (Gatos):</strong> Enrole o gato delicadamente em uma toalha ou manta grossa cobrindo os olhos para acalmá-lo e coloque-o em uma caixa ventilada.</li>
-                                <li><strong>🐦 Aves:</strong> Cubra a ave suavemente com um pano leve para diminuir o pânico. Transporte em uma caixa de papelão escura com furos para respiração.</li>
-                                <li><strong>🐟 Peixes / Fauna Aquática:</strong> Use luvas ou um pano úmido para mantê-lo hidratado e devolva-o à água adequada sem pressionar as brânquias.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="botoes-interacao">
-                        <button class="btn-curtir">❤️ <span>0</span></button>
-                        <button class="btn-like">👍 <span>0</span></button>
-                    </div>
-                </div>
-            </article>
-
-            <article>
-                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=600&auto=format&fit=crop" 
-                     alt="Caixa de remédios veterinários e curativos" 
-                     class="artigo-imagem">
-                <div class="artigo-conteudo">
-                    <div>
-                        <span class="tag-categoria">💊 Farmácia Veterinária</span>
-                        <h2>Cuidados com Medicamentos e Primeiros Socorros</h2>
-                        <p class="artigo-autor">Por: Erique Teixeira</p>
-                        
-                        <div class="artigo-texto">
-                            <p>Em caso de ferimentos leves em cães e gatos domésticos até chegar ao veterinário:</p>
-                            <ul>
-                                <li><strong>Higienização de feridas:</strong> Lave com soro fisiológico e antissépticos tópicos como <em>Povidine degermante</em> ou <em>Rifocina spray</em> (sob orientação).</li>
-                                <li><strong>Controle de dor (Sob prescrição):</strong> Anti-inflamatórios veterinários comuns incluem <em>Meloxicam</em> e <em>Carprofeno</em>.</li>
-                            </ul>
-                        </div>
-
-                        <div class="alerta-medico">
-                            ⚠️ <strong>ATENÇÃO:</strong> NUNCA administre medicamentos humanos como Paracetamol ou Ibuprofeno em cães e gatos, pois são altamente tóxicos.
-                        </div>
-
-                        <div class="links-uteis">
-                            📌 <strong>Saiba mais:</strong> Veja orientações no portal do <a href="https://www.cfmv.gov.br/" target="_blank" rel="noopener">Conselho Federal de Medicina Veterinária (CFMV)</a>.
-                        </div>
-                    </div>
-
-                    <div class="botoes-interacao">
-                        <button class="btn-curtir">❤️ <span>0</span></button>
-                        <button class="btn-like">👍 <span>0</span></button>
-                    </div>
-                </div>
-            </article>
-
-            <article>
-                <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=600&auto=format&fit=crop" 
-                     alt="Estudante ou veterinário examinando prontuário de paciente" 
-                     class="artigo-imagem">
-                <div class="artigo-conteudo">
-                    <div>
-                        <span class="tag-categoria">🎓 Educação</span>
-                        <h2>Cursos e Cursos de Extensão em Medicina Veterinária</h2>
-                        <p class="artigo-autor">Por: Erique Teixeira</p>
-                        
-                        <div class="artigo-texto">
-                            <p>Quer aprender mais sobre primeiros socorros de animais ou seguir carreira na área? Confira estas opções de cursos online:</p>
-                            <ul>
-                                <li><strong>Primeiros Socorros em Cães e Gatos:</strong> Cursos introdutórios em plataformas de ensino aberto.</li>
-                                <li><strong>Manejo de Fauna Silvestre:</strong> Capacitações promovidas por órgãos estaduais do Meio Ambiente e IBAMA.</li>
-                                <li><strong>Curso de Auxiliar de Veterinária:</strong> Cursos livres para quem deseja atuar em clínicas e hospitais.</li>
-                            </ul>
-                        </div>
-
-                        <div class="links-uteis">
-                            📌 <strong>Plataformas:</strong> Acesse cursos abertos no portal <a href="https://www.fiocruz.br" target="_blank" rel="noopener">Fiocruz</a> e na <a href="https://www.escolavirtual.gov.br/" target="_blank" rel="noopener">Escola Virtual Gov</a>.
-                        </div>
-                    </div>
-
-                    <div class="botoes-interacao">
-                        <button class="btn-curtir">❤️ <span>0</span></button>
-                        <button class="btn-like">👍 <span>0</span></button>
-                    </div>
-                </div>
-            </article>
-        </main>
-
-        <script>
-            // Lógica interativa dos botões
-            const botoes = document.querySelectorAll("button");
-
-            botoes.forEach(function (botao) {
-                let curtiu = false;
-
-                botao.addEventListener("click", function () {
-                    const contador = botao.querySelector("span");
-                    let numeroAtual = parseInt(contador.textContent);
-
-                    if (!curtiu) {
-                        contador.textContent = numeroAtual + 1;
-                        curtiu = true;
-                        
-                        // Aplica cor específica dependendo do tipo de botão
-                        if (botao.classList.contains("btn-curtir")) {
-                            botao.classList.add("ativo-curtir");
-                        } else {
-                            botao.classList.add("ativo-like");
-                        }
-                    } else {
-                        contador.textContent = numeroAtual - 1;
-                        curtiu = false;
-                        botao.classList.remove("ativo-curtir", "ativo-like");
-                    }
-                });
+                
+                contadorSpan.innerText = curtidas;
             });
-        </script>
-    </body>
+        });
+    </script>
+
+</body>
 </html>
